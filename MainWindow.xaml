@@ -1,0 +1,88 @@
+<Window x:Class="DestinyCompanion.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="House of Kell — J5’s Tracker" Width="1280" Height="720" MinWidth="960" MinHeight="600"  Foreground="#E7EDF2" FontFamily="Segoe UI Variable, Segoe UI" FontSize="13">
+
+
+
+ <Window.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#0C101C" Offset="0"/><GradientStop Color="#151020" Offset="0.5"/><GradientStop Color="#0B1320" Offset="1"/></LinearGradientBrush></Window.Background>
+
+ <Window.Resources><ResourceDictionary Source="Theme.xaml"/></Window.Resources>
+
+
+
+ <Grid x:Name="AppLayout" Margin="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+
+
+  <StackPanel Margin="0,0,0,8"><TextBlock Text="House of Kell" FontSize="18" FontWeight="Bold"/><TextBlock Text="J5’s Tracker" Foreground="#B8C9D5" FontSize="11"/></StackPanel>
+
+
+
+  <TabControl Grid.Row="1" TabStripPlacement="Left" BorderThickness="0" Padding="8,0,0,0" Background="#B0171422" Foreground="#E7EDF2" x:Name="Tabs">
+
+
+
+   <TabItem Header="Weapons"><Grid Margin="16"><Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+
+
+
+    <Grid Margin="0,0,20,0"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+
+
+
+     <TextBox AutomationProperties.Name="Search weapons" x:Name="Search" TextChanged="FilterChanged" ToolTip="Search names, perks, sources and notes"/>
+
+
+
+     <WrapPanel Grid.Row="1"><ComboBox Width="160" x:Name="Category" SelectionChanged="FilterChanged"/><CheckBox x:Name="Speeds" Content="Speedrun references" VerticalAlignment="Center" Foreground="White" Checked="FilterChanged" Unchecked="FilterChanged" Margin="8"/><CheckBox x:Name="Missing" Content="Not collected" VerticalAlignment="Center" Foreground="White" Checked="FilterChanged" Unchecked="FilterChanged"/><CheckBox x:Name="Owned" Content="Owned" VerticalAlignment="Center" Foreground="White" Margin="8" Checked="FilterChanged" Unchecked="FilterChanged"/></WrapPanel>
+
+
+
+     <DataGrid Grid.Row="2" x:Name="Weapons" SelectionChanged="WeaponSelected"><DataGrid.Columns><DataGridTextColumn Header="Weapon" Binding="{Binding Name}" Width="*" MinWidth="230"/><DataGridTextColumn Header="Tier" Binding="{Binding Tier}" Width="50"/><DataGridTextColumn Header="Collection" Binding="{Binding Collection}" Width="145"/></DataGrid.Columns></DataGrid>
+
+
+
+    </Grid>
+
+
+
+    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto"><StackPanel><TextBlock x:Name="WeaponTitle" Text="Choose a weapon" FontSize="24" FontWeight="Bold" Foreground="White"/><TextBlock x:Name="WeaponDetail" Margin="0,16" Foreground="#D4E0E8"/><TextBlock Text="Tiers apply within each source category. Perk alternatives are not guaranteed pairings. Sources are historical guidance; availability needs verification." Foreground="#AFC1CD" Margin="0,14"/></StackPanel></ScrollViewer>
+
+
+
+   </Grid></TabItem>
+
+
+
+   <TabItem Header="Goals"><StackPanel Margin="24"><TextBlock Text="Goals — optional / deferred" FontSize="24" Foreground="White"/><TextBlock Text="Placeholder. Automated planning, prerequisite routing and time estimates are deferred. Previously saved goals are preserved." Foreground="#B8C9D5" Margin="0,15"/><DataGrid x:Name="Goals" Visibility="Collapsed"/><ComboBox x:Name="Priority" Visibility="Collapsed"/><ComboBox x:Name="Progress" Visibility="Collapsed"/><TextBox x:Name="GoalNotes" Visibility="Collapsed"/></StackPanel></TabItem>
+
+   <TabItem Header="Damage reference"><Grid Margin="16"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="2*"/></Grid.RowDefinitions><TextBox x:Name="DamageSearch" TextChanged="DamageFilter" ToolTip="Search scenario conditions"/><DataGrid Grid.Row="1" x:Name="DamageGrid" SelectionChanged="DamageSelected"><DataGrid.Columns><DataGridTextColumn Header="Scenario and conditions" Binding="{Binding Name}" Width="*" MinWidth="650"/><DataGridTextColumn Header="Mode" Binding="{Binding Mode}" Width="110"/></DataGrid.Columns></DataGrid><ScrollViewer Grid.Row="2" Margin="0,12" VerticalScrollBarVisibility="Auto"><TextBlock x:Name="DamageDetail" Foreground="White" Text="Choose a scenario. These are source workbook results, not predictions for your loadout."/></ScrollViewer></Grid></TabItem>
+
+
+
+   <TabItem Header="Connection"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="24" MaxWidth="760" HorizontalAlignment="Left"><TextBlock Text="Connect your Guardian" FontSize="24" Foreground="White"/><TextBlock Foreground="#B8C9D5" Margin="0,10" Text="Keys and session tokens are encrypted for your Windows user. Replace your test API key here whenever needed."/><TextBlock Text="API key" Foreground="White"/><PasswordBox x:Name="ApiKey" Padding="8" Margin="0,6,0,10"/><TextBlock Text="OAuth client ID" Foreground="White"/><TextBox x:Name="ClientId"/><TextBlock Text="Redirect URL — must exactly match your Bungie application settings" Foreground="White"/><TextBox x:Name="Redirect"/><WrapPanel><Button Content="Save settings" Click="SaveSettings"/><Button Content="Test API key" Click="TestApi"/><Button Content="Load weapon catalog" Click="LoadCatalog"/></WrapPanel><TextBlock Foreground="#B8C9D5" Margin="0,12" Text="First-version sign-in: set the redirect above on Bungie's application page. Connect opens your browser. After approval, the localhost page will not load; copy its full address and paste below. No server or certificate installation is needed. Keep this address private."/><WrapPanel><Button Content="1. Connect Bungie" Click="Connect"/><Button Content="Disconnect" Click="Disconnect"/></WrapPanel><TextBox x:Name="Callback" ToolTip="Paste the full callback address here"/><WrapPanel><Button Content="2. Complete sign-in" Click="CompleteLogin"/><Button Content="3. Sync collection" Click="Sync"/></WrapPanel><TextBlock Text="Inventory actions require a fresh Guardian sync. Automated roll scoring and goal planning remain deferred." Foreground="#B8C9D5" Margin="0,16"/></StackPanel></ScrollViewer></TabItem>
+
+
+
+  </TabControl>
+
+
+
+  <TextBlock Grid.Row="2" x:Name="Status" Text="Offline library ready." Margin="0,6,0,0" Foreground="#D3A85F"/>
+
+
+
+ </Grid>
+
+
+
+</Window>
+
+
+
+
+
+
+
+
+
+
+

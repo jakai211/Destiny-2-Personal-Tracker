@@ -1,0 +1,29 @@
+{
+  "total": 1418,
+  "categories": {
+    "set bonuses": 24,
+    "abilities": 13,
+    "origin traits": 82,
+    "armor": 120,
+    "abilities/jump": 7,
+    "mods/artifact": 26,
+    "abilities/super": 31,
+    "abilities/melee": 26,
+    "perks/other": 43,
+    "abilities/class": 36,
+    "abilities/effects": 29,
+    "mods/standard": 52,
+    "abilities/misc": 4,
+    "mods/old": 70,
+    "abilities/fragments": 79,
+    "abilities/aspects": 61,
+    "abilities/aspects/old": 8,
+    "abilities/grenade": 33,
+    "weapons": 309,
+    "perks/weapons": 229,
+    "weapons/silhouettes": 36,
+    "weapons/archetypes": 75,
+    "weapons/raw": 25
+  },
+  "errors": []
+}
