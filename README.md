@@ -2,7 +2,7 @@
 
 A personal Windows companion app for Destiny 2: manage your inventory, understand your gear Power, track collections and progress, plan loadouts, and browse weapon and encounter references.
 
-The app currently displays **House of Kell — J5’s Tracker** in its interface. This repository preserves the working **v10 Compact / 0.10.0** baseline, with self-contained project assets and repeatable portable packaging.
+The app currently displays **House of Kell — J5’s Tracker** in its interface. This repository preserves the working **v10 Compact / 0.10.0** baseline, with self-contained project assets and repeatable portable packaging. Version **0.10.1** organizes the source for modification without changing the feature set.
 
 ## Run the app
 
@@ -19,7 +19,7 @@ Requirements: Windows x64, the .NET 10 SDK, and internet access for the first Nu
 ```powershell
 git clone https://github.com/jakai211/Destiny-2-Personal-Tracker.git
 cd Destiny-2-Personal-Tracker
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build-portable.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-portable.ps1
 ```
 
 The command produces:
@@ -29,16 +29,16 @@ The command produces:
 
 All required images and reference JSON are inside this repository. There is no dependency on the original Codex folders, workbooks, or a sibling assets directory. Build outputs and personal settings are ignored by Git.
 
-For development, run `dotnet run --project DestinyCompanion.csproj`. The equivalent publish command is:
+For development, run `dotnet run --project src/DestinyCompanion/DestinyCompanion.csproj`. The equivalent publish command is:
 
 ```powershell
-dotnet publish DestinyCompanion.csproj -p:PublishProfile=Portable -o artifacts\win-x64
+dotnet publish src/DestinyCompanion/DestinyCompanion.csproj -p:PublishProfile=Portable -o artifacts\win-x64
 ```
 
 Optional packaged checks:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build-portable.ps1 -RunChecks
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-portable.ps1 -RunChecks
 ```
 
 These existing checks use an isolated profile, synthetic inventory and mocked gear requests. They also verify bundled data, icons and WPF page construction. They do not change your real equipment or saved sign-in. Reports and screenshots are placed under `artifacts\checks-*`.
@@ -158,24 +158,50 @@ The owner confirmed that the latest v10 build worked to the previously establish
 
 The repository's portable build was rebuilt on December 1, 2026 with .NET SDK 10.0.403. All 70 existing isolated packaged checks passed, including bundled assets and all 19 pages. No live account or gear-changing checks were run for this import.
 
-Known unfinished work includes multi-stat optimization, full mod/subclass simulation, complete crafting restrictions and icon coverage, automatic updates, fuller accessibility review, verified acquisition routes, overlays, fireteam comparison and dungeon speedrun planning. See [FEATURE-CHECKLIST.md](FEATURE-CHECKLIST.md) for the detailed historical checklist.
+Known unfinished work includes multi-stat optimization, full mod/subclass simulation, complete crafting restrictions and icon coverage, automatic updates, fuller accessibility review, verified acquisition routes, overlays, fireteam comparison and dungeon speedrun planning. See [FEATURE-CHECKLIST.md](docs/FEATURE-CHECKLIST.md) for the detailed historical checklist.
 
 ## Project layout
 
-| Path | Purpose |
-| --- | --- |
-| `DestinyCompanion.csproj` | .NET 10 WPF project and SQLite dependency |
-| `*.cs`, `*.xaml` | App interface, Bungie integration, calculations and existing checks |
-| `Data/` | Bundled weapon, scenario, reference and definition JSON |
-| `Assets/` | Offline icons, index and conversion provenance |
-| `Properties/PublishProfiles/Portable.pubxml` | Self-contained Windows x64 single-file publishing settings |
-| `build-portable.ps1` | Portable publishing, optional packaged checks and ZIP creation |
-| `artifacts/` | Generated executable, ZIP and check reports; excluded from Git |
+The repository root holds the solution, README and project-wide settings. Application source is grouped by feature under `src/`, with documentation and build scripts kept separate.
+
+```text
+Destiny-2-Personal-Tracker/
+├── Destiny-2-Personal-Tracker.slnx
+├── README.md
+├── docs/
+│   ├── DEVELOPMENT.md
+│   └── FEATURE-CHECKLIST.md
+├── scripts/
+│   └── build-portable.ps1
+└── src/DestinyCompanion/
+    ├── DestinyCompanion.csproj
+    ├── App.xaml / App.xaml.cs
+    ├── Shell/
+    ├── Features/
+    │   ├── Dashboard/
+    │   ├── Inventory/
+    │   ├── Power/
+    │   ├── Loadouts/
+    │   ├── Collection/
+    │   ├── Library/
+    │   ├── Progress/
+    │   └── Settings/
+    ├── Services/Bungie/
+    ├── Models/
+    ├── Storage/
+    ├── Validation/
+    ├── Properties/
+    ├── Assets/
+    └── Data/
+```
+
+See the [development guide](docs/DEVELOPMENT.md) for setup, a file-by-file starting map, the current partial-class architecture, formatting and validation instructions. Open the root solution in your IDE, or use the command-line steps above. Generated builds and reports go into the ignored `artifacts/` folder.
 
 ## Data provenance
 
-`Data/provenance.json` records the original workbook names and SHA-256 hashes. `Assets/asset-index.json` maps images to their supplied source names and hashes; `Assets/conversion-report.json` records conversions. The bundled game definitions are an October 9, 2026 snapshot until refreshed.
+`src/DestinyCompanion/Data/provenance.json` records the original workbook names and SHA-256 hashes. `src/DestinyCompanion/Assets/asset-index.json` maps images to their supplied source names and hashes; `src/DestinyCompanion/Assets/conversion-report.json` records conversions. The bundled game definitions are an October 9, 2026 snapshot until refreshed.
 
 The season-watermark mapping comes from [DestinyItemManager/d2-additional-info](https://github.com/DestinyItemManager/d2-additional-info/blob/master/output/watermark-to-season.json), retrieved October 9, 2026. Manifest-order fallback is explicitly an estimate.
 
 Destiny and Bungie names, game data and supplied third-party images retain their respective owners' rights. This is an unofficial personal project, not a Bungie product. No blanket license for third-party assets is implied by this public repository.
+
